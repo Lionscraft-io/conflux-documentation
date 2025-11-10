@@ -1,4 +1,4 @@
-# Conflux Developer Portal
+# Conflux Developer Portal!
 
 This repo provides documents for [conflux-rust](https://github.com/Conflux-Chain/conflux-rust).
 
