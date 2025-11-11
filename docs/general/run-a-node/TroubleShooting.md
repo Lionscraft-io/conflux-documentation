@@ -96,8 +96,7 @@ Statistics: StatisticsInner {
 If the **index** or **height** keep increase, the node is running normally.
 
 ```txt
-cfxcore::con - construct_pivot_state: index 30774 height 86370774 compute_epoch true
-```
+### Why does synchronization take a long time after restart?After a node is restarted, it synchronizes data from the last checkpoint and replays block data. The synchronization time depends on how far behind the node was from the latest block before the restart. If your node was already synchronized to the latest block, it usually takes **several minutes to 30 minutes** to catch up. However, if the node was significantly behind, or if this is an initial synchronization, it may take **a few hours to 2 days** to sync to the latest block. In some cases, if the node is performing other tasks like creating a checkpoint, this process may persist for several hours or even tens of hours.
 
 ### How to determine if a node is synchronized to the latest block?
 
@@ -128,24 +127,21 @@ It’s normal, generally it will take a few minutes to more than ten minutes.
 ### Why does the block height stop increasing?
 
 If the block height stops increasing, you can check the log or terminal to determine whether there is any error. If there is no error, it is most likely due to network reasons, you can try to restart the node.
+The node synchronization may encounter various issues. If your node is not synchronizing or appears stuck, consider the following common causes and troubleshooting steps:
 
-### How to check the error log?
+1.  **Software Version:** Ensure your Conflux node software is updated to the latest version. Outdated software, especially during hard forks, can prevent your node from synchronizing with the network. Refer to the [Node Upgrade Guide](/general/run-a-node/how-to-upgrad) for instructions.
+2.  **Insufficient Disk Space:** Verify that your node machine has adequate free disk space.
+3.  **Network Issues:** Check for network connectivity problems or insufficient incoming and outgoing bandwidth (recommended at least 5M).
+4.  **Linux File Open Limit:** Ensure the Linux maximum file open limit is set high enough (`ulimit -n 10000`).
+5.  **Incorrect Configuration File:** Confirm that the correct configuration file is specified and accessible. Without proper bootnode settings, the node cannot locate peers, leading to data synchronization issues (e.g., when starting via Docker and mounting directories, ensure the config file is correctly linked).
+6.  **Error Logs:** Examine the node's running logs (e.g., `stderr.txt` if using `start.sh`) for any specific error messages.
 
-If you run the node through `start.sh`, you can check the error log in `stderr.txt` in the same directory.
+**Understanding Initial Synchronization (including after snapshots or restarts):**
+Even if you have used a fresh data snapshot or restarted your node, it might not immediately show an increasing epoch number. This is often due to the node performing essential initial tasks such as:
+*   **State Rebuilding or Checkpoint Creation:** The node might be rebuilding its state or creating an era checkpoint. This process can take a significant amount of time, from half an hour to several hours, or even tens of hours, during which the `latest epoch` may appear static.
+*   **Replaying Block Data:** After a restart or loading a snapshot, the node synchronizes data from its last known checkpoint and replays historical block data to ensure consistency before catching up to the very latest blocks. This can also take time, typically a few minutes to several hours, depending on the distance to the last checkpoint and the snapshot's age.
 
-### Synchronizing data from the beginning on the testnet, the synchronization process gets stuck in the middle.
-
-To perform a full sync on the testnet, you need to increase the option `additional_maintained_snapshot_count` to 50.
-
-### failed to calculate mempool broadcast RTT: SystemTimeError(1.2762543s)
-
-```text
-details = '''panicked at 'failed to calculate mempool broadcast RTT: SystemTimeError(1.2762543s)', core\src\pos\mempool\shared_mempool\peer_manager.rs:400:18'''
-backtrace = '''
-   0:     0x7ff737fa5645 - backtrace::backtrace::trace::hab5abe5046f447b5
-   1:     0x7ff737fa4aac - backtrace::capture::Backtrace::new::hd9f1f4afb992e4d5
-   2:     0x7ff73781b172 - crash_handler::setup_panic_handler::he3eed2ba07c7a235
-   3:     0x7ff7380d6cf6 - std::panicking::rust_panic_with_hook
+Please be patient and allow the node sufficient time to complete these initial operations before concluding it is stuck. Observe the logs for an extended period for signs of progress in `StatisticsInner` or `construct_pivot_state` even if the `latest epoch` is not yet increasing.
                                at /rustc/9d1b2106e23b1abd32fce1f17267604a5102f57a\/library\std\src\panicking.rs:610
    4:     0x7ff7380d6afb - std::panicking::begin_panic_handler::closure$0
                                at /rustc/9d1b2106e23b1abd32fce1f17267604a5102f57a\/library\std\src\panicking.rs:502
