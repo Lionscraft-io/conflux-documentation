@@ -13,7 +13,7 @@ A "node" is any instance of Conflux client software that is connected to other c
 [Conflux-rust](https://github.com/conflux-chain/conflux-rust) is a high-performance Conflux protocol client implemented in the Rust language, developed by the Conflux Foundation. It serves as a core component of the Conflux network, responsible for validating block and transaction data.
 
 If you want to **contribute to the decentralization of the Conflux network**, participate in **PoW mining, PoS staking**, or set up **your own RPC node**, you need to run a Conflux node.
-
+If you want to **contribute to the decentralization of the Conflux network**, participate in **PoW mining, PoS staking**, or set up **your own RPC node**, you need to run a Conflux node. By operating a node, you can earn staking rewards, actively support the network’s decentralized security, and potentially gain voting rights in governance decisions. More nodes directly lead to a more robust and decentralized Conflux network.
 Here is a video about what's a node, why it's important, and how to run a node:
 
 import Tabs from '@theme/Tabs';
