@@ -17,6 +17,15 @@ keywords:
     Windows issues,
     node crash,
     peer connection,
+### Node Not Starting or Working After Setup/Config Changes
+
+If your Conflux node fails to start or doesn't seem to be working after initial setup, extracting a snapshot, or modifying configuration files like `hydra.toml`, consider the following general troubleshooting steps:
+
+1.  **Check Configuration Files**: Carefully review any `.toml` configuration files (e.g., `hydra.toml` or `testnet.toml`) for typos, incorrect values, or syntax errors. Ensure that `type of node` is correctly set and all paths are valid.
+2.  **Review Node Logs**: Examine the node's log files (usually `stderr.txt` if started with `start.sh`) for any specific error messages or warnings that might indicate the root cause.
+3.  **Verify Snapshot Integrity**: If you used a snapshot, ensure it was downloaded completely and extracted correctly. Corrupted or incomplete snapshots can lead to startup failures (refer to "kvdb_rocksdb - DB has been previously marked as corrupted, attempting repair" section).
+4.  **System Resources**: Confirm your system meets the minimum hardware requirements (CPU, RAM, disk space) and that there is sufficient free disk space, especially if the node needs to re-sync or process data.
+5.  **Network Connectivity**: Check if your node has proper internet access and that no firewalls are blocking necessary ports. While sometimes causing connection issues, severe network problems can prevent a node from fully starting.
     node synchronization,
     error logs,
     testnet synchronization,
